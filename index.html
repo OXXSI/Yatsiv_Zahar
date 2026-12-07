@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 CASE DROP — Кейси, Битви, Контракти та 3D-Огляд</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="rareDropFx" class="rare-drop-fx hidden"></div>
+
+  <!-- Верхня панель навігації -->
+  <header class="header">
+    <div class="header__container">
+      <div class="header__left">
+        <div class="logo" id="logoBtn">
+          <span class="logo__badge">CS2</span>
+          <span class="logo__text">CASE<span>DROP</span></span>
+        </div>
+
+        <nav class="nav-tabs" id="mainNavTabs">
+          <button class="nav-tab" data-tab="games">🎮 Ігри</button>
+          <button class="nav-tab active" data-tab="cases">📦 Кейси</button>
+          <button class="nav-tab" data-tab="battlepass">🎫 Батл-пас</button>
+          <button class="nav-tab" data-tab="inspect">🧊 3D Огляд</button>
+          <button class="nav-tab" data-tab="profile">🎒 Інвентар <span id="inventoryCount" class="badge">0</span></button>
+          <button class="nav-tab" data-tab="wallet">👛 Гаманець</button>
+        </nav>
+      </div>
+
+      <div class="header__controls">
+        <div class="header-rank-pill" id="headerRankPill" title="Відкрити профіль та 35 рангів">
+          <span class="rank-dot" id="headerRankDot"></span>
+          <span id="headerRankName">Ранг 1 • Срібло I</span>
+        </div>
+
+        <button id="soundToggle" class="btn-icon" title="Увімкнути/вимкнути звук">🔊</button>
+
+        <div class="crystal-box" title="Кристали заробляються у безкоштовному батл-пасі, колесі та квестах">
+          <span class="crystal-box__icon" aria-hidden="true">💎</span>
+          <div class="crystal-box__info">
+            <span>Кристали</span>
+            <strong id="crystalBalance">0</strong>
+          </div>
+        </div>
+
+        <div class="balance-box">
+          <div class="balance-box__info">
+            <span class="balance-box__label">Баланс кейсів</span>
+            <span id="balanceDisplay" class="balance-box__value">0 pts</span>
+          </div>
+          <button id="addFundsBtn" class="btn btn--green btn--sm" title="Відкрити гаманець" aria-label="Відкрити гаманець">+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Лайв-стрічка виграшів -->
+  <section class="live-drops">
+    <div class="live-drops__label">
+      <span class="pulse-dot"></span> LIVE ДРОП
+    </div>
+    <div id="liveDropsTrack" class="live-drops__track"></div>
+  </section>
+  <aside class="points-howto" aria-label="Інструкція поповнення поїнтів">
+    <span class="points-howto__icon" aria-hidden="true">ⓘ</span>
+    <p><strong>Як поповнити pts:</strong> зароби віртуальні ₴ у мінііграх → переказ на віртуальну картку → конвертація в pts. <span>Жодних реальних платежів.</span></p>
+    <button id="pointsHowtoWalletBtn" class="points-howto__link" type="button">Відкрити гаманець <span aria-hidden="true">↗</span></button>
+  </aside>
+
+  <!-- Головний контент -->
+  <main class="main-container">
+    <!-- 1. ВИБІР ІГОР -->
+    <section id="gamesView" class="games-view hidden">
+      <div class="games-hero">
+        <div class="games-hero__copy">
+          <span class="games-kicker"><span class="games-kicker__dot"></span> CS2 CASE DROP <span>•</span> ІГРОВИЙ ЦЕНТР</span>
+          <h1>Обери режим.<br /><span>Злови свій дроп.</span></h1>
+          <p>Шість швидких режимів — від битв кейсів до крашу. Грай за віртуальний баланс: реальні гроші не використовуються.</p>
+          <div class="games-hero__badges">
+            <span>🎮 <strong>6</strong> режимів</span>
+            <span>💰 Віртуальний баланс</span>
+            <span>💎 Квести й кристали</span>
+          </div>
+        </div>
+        <div class="games-hero__visual" aria-hidden="true">
+          <div class="games-hero__orbit games-hero__orbit--outer"></div>
+          <div class="games-hero__orbit games-hero__orbit--inner"></div>
+          <div class="games-hero__emblem"><span>CS</span><strong>2</strong></div>
+          <span class="games-hero__float games-hero__float--one">✦</span>
+          <span class="games-hero__float games-hero__float--two">◆</span>
+          <span class="games-hero__visual-label">DROP<br />ZONE</span>
+        </div>
+      </div>
+
+      <div class="games-section-heading">
+        <div>
+          <span class="games-section-heading__eyebrow">ВИБІР РЕЖИМУ</span>
+          <h2>З чого почнемо?</h2>
+          <p>Обери картку, щоб перейти до гри</p>
+        </div>
+        <span class="games-section-heading__count"><span>06</span> РЕЖИМІВ ДОСТУПНО</span>
+      </div>
+
+      <div class="games-grid">
+        <button class="game-launch-card" data-game-tab="battles">
+          <span class="game-launch-card__topline"><span>01 <i> / </i> COMPETITIVE</span><span class="game-launch-card__status">VS BOT</span></span>
+          <span class="game-launch-card__visual game-art game-art--battle" aria-hidden="true">
+            <span class="game-art__label">MATCH 01 <i>•</i> CASE BATTLE</span>
+            <span class="game-art__player game-art__player--you"><b>YOU</b><small>01</small></span>
+            <span class="game-art__versus">VS</span>
+            <span class="game-art__player game-art__player--bot"><b>BOT</b><small>02</small></span>
+            <span class="game-art__weapon">⚔</span>
+            <span class="game-art__caption">ROUND 1 <i>—</i> BEST DROP WINS</span>
+          </span>
+          <span class="game-launch-card__title">Битви кейсів</span>
+          <span class="game-launch-card__description">Змагайся з ботами й забери перемогу за найцінніший дроп.</span>
+          <span class="game-launch-card__footer"><span class="game-launch-card__tag">ЗМАГАННЯ</span><span class="game-launch-card__action">Грати <b aria-hidden="true">↗</b></span></span>
+        </button>
+        <button class="game-launch-card" data-game-tab="contracts">
+          <span class="game-launch-card__topline"><span>02 <i> / </i> CRAFTING</span><span class="game-launch-card__status">TRADE UP</span></span>
+          <span class="game-launch-card__visual game-art game-art--contract" aria-hidden="true">
+            <span class="game-art__label">TRADE-UP CONTRACT <i>•</i> 10 ITEMS</span>
+            <span class="game-art__ingredients"><i>◆</i><i>◆</i><i>◆</i></span>
+            <span class="game-art__trade-arrow">→</span>
+            <span class="game-art__result"><b>◆</b><small>REWARD</small></span>
+            <span class="game-art__caption">SAME RARITY <i>→</i> NEXT TIER</span>
+          </span>
+          <span class="game-launch-card__title">Контракти</span>
+          <span class="game-launch-card__description">Обмінюй предмети й збирай скін вищої рідкості.</span>
+          <span class="game-launch-card__footer"><span class="game-launch-card__tag">КРАФТ</span><span class="game-launch-card__action">Грати <b aria-hidden="true">↗</b></span></span>
+        </button>
+        <button class="game-launch-card" data-game-tab="upgrade">
+          <span class="game-launch-card__topline"><span>03 <i> / </i> PRECISION</span><span class="game-launch-card__status">UPGRADE</span></span>
+          <span class="game-launch-card__visual game-art game-art--upgrade" aria-hidden="true">
+            <span class="game-art__label">UPGRADE STATION <i>•</i> TARGET VALUE</span>
+            <span class="game-art__source"><b>◆</b><small>YOUR SKIN</small></span>
+            <span class="game-art__trade-arrow">→</span>
+            <span class="game-art__target"><b>2×</b><small>MULTIPLIER</small></span>
+            <span class="game-art__caption">CHOOSE YOUR MULTIPLIER</span>
+          </span>
+          <span class="game-launch-card__title">Апгрейд</span>
+          <span class="game-launch-card__description">Задай множник і спробуй отримати обраний скін.</span>
+          <span class="game-launch-card__footer"><span class="game-launch-card__tag">РИЗИК / НАГОРОДА</span><span class="game-launch-card__action">Грати <b aria-hidden="true">↗</b></span></span>
+        </button>
+        <button class="game-launch-card" data-game-tab="bonus">
+          <span class="game-launch-card__topline"><span>04 <i> / </i> DAILY BONUS</span><span class="game-launch-card__status">КВЕСТИ</span></span>
+          <span class="game-launch-card__visual game-art game-art--bonus" aria-hidden="true">
+            <span class="game-art__label">DAILY REWARDS <i>•</i> LUCKY SPIN</span>
+            <span class="game-art__wheel"><b>✦</b></span>
+            <span class="game-art__pointer">▼</span>
+            <span class="game-art__reward"><b>+60</b><small>CRYSTALS</small></span>
+            <span class="game-art__caption">SPIN <i>•</i> QUESTS <i>•</i> REWARDS</span>
+          </span>
+          <span class="game-launch-card__title">Колесо фортуни</span>
+          <span class="game-launch-card__description">Крути колесо, виконуй квести й збирай кристали.</span>
+          <span class="game-launch-card__footer"><span class="game-launch-card__tag">БОНУСИ</span><span class="game-launch-card__action">Грати <b aria-hidden="true">↗</b></span></span>
+        </button>
+        <button class="game-launch-card" data-game-tab="plinko">
+          <span class="game-launch-card__topline"><span>05 <i> / </i> ARCADE</span><span class="game-launch-card__status">DROP</span></span>
+          <span class="game-launch-card__visual game-art game-art--plinko" aria-hidden="true">
+            <span class="game-art__label">PLINKO BOARD <i>•</i> PICK YOUR RISK</span>
+            <span class="game-art__ball"></span>
+            <span class="game-art__pegs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="game-art__payouts"><i>LOW</i><i>MID</i><i>HIGH</i></span>
+            <span class="game-art__caption">DROP IN <i>•</i> MULTIPLIER OUT</span>
+          </span>
+          <span class="game-launch-card__title">Плінко</span>
+          <span class="game-launch-card__description">Запускай кульку та стеж, у який множник вона впаде.</span>
+          <span class="game-launch-card__footer"><span class="game-launch-card__tag">АРКАДА</span><span class="game-launch-card__action">Грати <b aria-hidden="true">↗</b></span></span>
+        </button>
+        <button class="game-launch-card" data-game-tab="crash">
+          <span class="game-launch-card__topline"><span>06 <i> / </i> HIGH RISK</span><span class="game-launch-card__status">CRASH ROUND</span></span>
+          <span class="game-launch-card__visual game-art game-art--crash" aria-hidden="true">
+            <span class="game-art__label">FLIGHT PATH <i>•</i> CASH OUT IN TIME</span>
+            <svg class="game-art__chart" viewBox="0 0 240 80" preserveAspectRatio="none">
+              <defs><linearGradient id="crashCardGlow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35" /><stop offset="1" stop-color="currentColor" stop-opacity="0" /></linearGradient></defs>
+              <path class="game-art__chart-fill" d="M0 72 C35 70 48 62 76 63 S121 43 143 49 S180 25 198 30 S220 11 240 4 V80 H0Z" />
+              <path class="game-art__chart-line" d="M0 72 C35 70 48 62 76 63 S121 43 143 49 S180 25 198 30 S220 11 240 4" />
+            </svg>
+            <span class="game-art__rocket">🚀</span>
+            <span class="game-art__multiplier"><b>1.00×</b><small>READY</small></span>
+            <span class="game-art__caption">RIDE THE CURVE <i>—</i> CASH OUT</span>
+          </span>
+          <span class="game-launch-card__title">Краш</span>
+          <span class="game-launch-card__description">Встигни зафіксувати виграш до того, як обвалиться множник.</span>
+          <span class="game-launch-card__footer"><span class="game-launch-card__tag">МНОЖНИК</span><span class="game-launch-card__action">Грати <b aria-hidden="true">↗</b></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. КАТАЛОГ КЕЙСІВ ТА КАПСУЛ -->
+    <section id="catalogView">
+      <div class="case-catalog-hero">
+        <div class="case-catalog-hero__copy">
+          <span class="case-catalog-hero__eyebrow"><i aria-hidden="true"></i> CS2 CASE COLLECTION</span>
+          <h1>Знайди кейс для <span class="accent">свого дропу</span></h1>
+          <p>Обирай колекцію за настроєм, переглядай можливі предмети та відкривай кейси за віртуальний баланс.</p>
+          <div class="case-catalog-hero__stats">
+            <div><strong id="caseCatalogCollectionCount">42</strong><span>КОЛЕКЦІЙ</span></div>
+            <div><strong id="caseCatalogItemCount">520</strong><span>ВАРІАНТІВ ДРОПУ</span></div>
+          </div>
+        </div>
+        <div class="case-catalog-hero__visual" aria-hidden="true">
+          <span class="case-catalog-hero__orbit"></span>
+          <div class="case-catalog-crate">
+            <span class="case-catalog-crate__lid"></span>
+            <span class="case-catalog-crate__label">CS2</span>
+            <span class="case-catalog-crate__stripe"></span>
+            <span class="case-catalog-crate__bolt case-catalog-crate__bolt--left"></span>
+            <span class="case-catalog-crate__bolt case-catalog-crate__bolt--right"></span>
+          </div>
+          <span class="case-catalog-hero__visual-label">OPEN YOUR NEXT DROP</span>
+        </div>
+      </div>
+
+      <div class="case-catalog-toolbar">
+        <span class="case-catalog-toolbar__title">Каталог колекцій <i aria-hidden="true"></i></span>
+        <span id="caseCatalogResultCount" class="case-catalog-toolbar__count">42 кейси</span>
+      </div>
+
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-btn active" data-cat="all">Усі (42)</button>
+        <button class="filter-btn" data-cat="capsules">🏷️ Капсули та Брелоки</button>
+        <button class="filter-btn" data-cat="budget">💸 Бюджетні (до 400 pts)</button>
+        <button class="filter-btn" data-cat="classic">🔫 Класичні (500 – 1 500 pts)</button>
+        <button class="filter-btn" data-cat="collection">🔥 Колекційні (1 800 – 6 000 pts)</button>
+        <button class="filter-btn" data-cat="elite">👑 VIP та Ножі (7 500 pts+)</button>
+      </div>
+
+      <div id="casesGrid" class="cases-grid"></div>
+    </section>
+
+    <!-- 3. ЕКРАН ВІДКРИТТЯ КЕЙСА -->
+    <section id="caseOpenView" class="hidden">
+      <div class="case-open__top">
+        <button id="backToCatalogBtn" class="btn btn--secondary">← Назад до кейсів</button>
+        <h2 id="activeCaseTitle">Назва кейса</h2>
+        <div class="case-open__price-tag">Ціна: <span id="activeCasePrice">0 pts</span></div>
+      </div>
+
+      <div id="roulettesContainer" class="roulettes-container"></div>
+
+      <div class="roulette-controls">
+        <div class="multiplier-group" id="multiplierGroup">
+          <span class="multiplier-label">Кількість:</span>
+          <button class="mult-btn active" data-count="1">x1</button>
+          <button class="mult-btn" data-count="2">x2</button>
+          <button class="mult-btn" data-count="3">x3</button>
+          <button class="mult-btn" data-count="4">x4</button>
+          <button class="mult-btn" data-count="5">x5</button>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="fastOpenCheckbox" />
+          <span>Швидке відкриття</span>
+        </label>
+
+        <button id="spinBtn" class="btn btn--primary btn--lg">
+          Відкрити (<span id="spinCountLabel">1</span> шт.) за <span id="spinBtnPrice">0 pts</span>
+        </button>
+      </div>
+
+      <div class="case-contents">
+        <h3>Вміст та шанси випадіння (натисніть для 3D-огляду):</h3>
+        <p id="caseOddsNote" class="case-odds-note"></p>
+        <div id="caseContentsGrid" class="skins-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. БИТВИ КЕЙСІВ (CASE BATTLES) -->
+    <section id="battlesView" class="hidden game-screen game-screen--battle">
+      <div class="hero-banner game-screen__hero" data-kicker="BATTLE ARENA / БИТВА КЕЙСІВ">
+        <h1>⚔️ Битви Кейсів <span class="accent">(Case Battles)</span></h1>
+        <p>Збалансовані дуелі з ботами: обирай звичайний режим або Underdog, де перемагає найдешевший дроп!</p>
+        <span class="game-screen__mark" aria-hidden="true">⚔</span>
+      </div>
+
+      <div class="battle-setup-card">
+        <div class="battle-setup__row">
+          <div>
+            <label class="setup-label">Режим битви:</label>
+            <div class="battle-modes" id="battleModesGroup">
+              <button class="mode-btn active" data-mode="1v1">1 vs 1 (Класика)</button>
+              <button class="mode-btn" data-mode="1v1_underdog">1 vs 1 Underdog (Хто менше)</button>
+              <button class="mode-btn" data-mode="1v1v1">1 vs 1 vs 1 (3 гравці)</button>
+              <button class="mode-btn" data-mode="2v2">2 vs 2 (Командний)</button>
+            </div>
+          </div>
+
+          <div class="battle-total-box">
+            <span>Вартість входу: <strong id="battleEntryCost">0 pts</strong></span>
+            <button id="startBattleBtn" class="btn btn--primary" disabled>⚔️ Почати битву</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="setup-label">Обрані кейси для раундів (до 5 шт., натисніть щоб видалити):</label>
+          <div id="battleQueueList" class="battle-queue"></div>
+        </div>
+
+        <div>
+          <label class="setup-label">Додати кейс у битву:</label>
+          <div id="battleCasePicker" class="battle-case-picker"></div>
+        </div>
+      </div>
+
+      <div id="battleArena" class="battle-arena hidden">
+        <div class="battle-arena__header">
+          <h3 id="battleRoundTitle">Раунд 1 / 1</h3>
+          <span id="battleStatusText" class="battle-status-badge">Підготовка...</span>
+        </div>
+        <div id="battleColumns" class="battle-columns"></div>
+      </div>
+    </section>
+
+    <!-- 5. КОНТРАКТИ ОБМІНУ (TRADE-UP CONTRACTS) -->
+    <section id="contractsView" class="hidden game-screen game-screen--contract">
+      <div class="hero-banner game-screen__hero" data-kicker="TRADE-UP LAB / МАЙСТЕРНЯ">
+        <h1>📜 Контракти Обміну <span class="accent">(Trade-Up)</span></h1>
+        <p>Поклади 10 скінів однієї якості та отримай 1 гарантований скін вищої рідкості!</p>
+        <span class="game-screen__mark" aria-hidden="true">⇄</span>
+      </div>
+
+      <div class="contract-workbench">
+        <div class="contract-slots-grid" id="contractSlotsGrid"></div>
+
+        <div class="contract-summary-panel">
+          <h3>Умови контракту</h3>
+          <div class="contract-stats">
+            <div>Заповнено слотів: <strong id="contractCountVal">0 / 10</strong></div>
+            <div>Сума вкладених скінів: <strong id="contractInputVal">0 pts</strong></div>
+            <div>Нагорода: <strong id="contractOutputRarity" class="accent">—</strong></div>
+          </div>
+          <div class="contract-actions">
+            <button id="autoFillContractBtn" class="btn btn--secondary btn--sm">⚡ Автозаповнити (10 шт.)</button>
+            <button id="clearContractBtn" class="btn btn--ghost btn--sm">Очистити</button>
+            <button id="signContractBtn" class="btn btn--primary btn--lg" disabled>✍️ Підписати контракт</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="upgrade-list-col" style="margin-top: 24px;">
+        <h3>Доступні предмети з інвентарю <span class="muted-small">(натисніть, щоб додати в контракт)</span></h3>
+        <div id="contractInventoryGrid" class="upgrade-items-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. АПГРЕЙДЕР -->
+    <section id="upgradeView" class="hidden game-screen game-screen--upgrade">
+      <div class="hero-banner game-screen__hero" data-kicker="UPGRADE STATION / АПГРЕЙД">
+        <h1>Апгрейд <span class="accent">скінів</span></h1>
+        <p>Обери один скін або склади кілька в одну ставку. У разі спроби вибрані предмети витрачаються, а при успіху випадає одна ціль.</p>
+        <span class="game-screen__mark" aria-hidden="true">↗</span>
+      </div>
+
+      <div class="upgrade-arena">
+        <div class="upgrade-slot">
+          <div class="upgrade-slot__header">Предмети для ставки</div>
+          <div id="upgradeSourceContent" class="upgrade-slot__body">
+            <span class="upgrade-slot__placeholder">Додайте один або кілька скінів зі свого інвентарю нижче</span>
+          </div>
+        </div>
+
+        <div class="upgrade-wheel-box">
+          <div class="upgrade-wheel">
+            <div id="upgradeSector" class="upgrade-wheel__sector"></div>
+            <div class="upgrade-wheel__inner">
+              <span id="upgradeChanceDisplay" class="upgrade-wheel__chance">0.00%</span>
+              <span class="upgrade-wheel__sub">Шанс успіху</span>
+            </div>
+            <div id="upgradeNeedle" class="upgrade-wheel__needle-arm">
+              <div class="upgrade-wheel__needle-tip"></div>
+            </div>
+          </div>
+
+          <div class="upgrade-choice-controls">
+            <div class="upgrade-multipliers" id="upgradeMultBtns" aria-label="Вибір множника">
+              <button type="button" class="up-mult-btn" data-mult="1.5">1.5x</button>
+              <button type="button" class="up-mult-btn active" data-mult="2">2x</button>
+              <button type="button" class="up-mult-btn" data-mult="3">3x</button>
+              <button type="button" class="up-mult-btn" data-mult="5">5x</button>
+            </div>
+            <div class="upgrade-multipliers upgrade-chance-buttons" id="upgradeChanceBtns" aria-label="Вибір шансу">
+              <button type="button" class="up-mult-btn" data-chance="35">35%</button>
+              <button type="button" class="up-mult-btn" data-chance="75">75%</button>
+              <div id="upgradeCustomChanceBtn" class="up-mult-btn upgrade-custom-chance" role="button" tabindex="0" aria-label="Застосувати власний шанс">
+                <input id="upgradeChanceInput" type="number" min="0.01" max="80" step="0.01" value="25" aria-label="Введіть власний шанс апгрейду у відсотках" />
+                <span aria-hidden="true">%</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="upgrade-choice-note">Зона успіху розходиться симетрично від центру низу; шанс відповідає вибраному значенню.</span>
+
+          <button id="startUpgradeBtn" class="btn btn--primary btn--lg" disabled>Зробити апгрейд</button>
+        </div>
+
+        <div class="upgrade-slot">
+          <div class="upgrade-slot__header">Бажаний скін</div>
+          <div id="upgradeTargetContent" class="upgrade-slot__body">
+            <span class="upgrade-slot__placeholder">Оберіть ціль праворуч нижче</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="upgrade-lists">
+        <div class="upgrade-list-col">
+          <h3>Ваш інвентар <span class="muted-small">(натисніть, щоб додати або прибрати зі ставки)</span></h3>
+          <div id="upgradeUserInventoryGrid" class="upgrade-items-grid"></div>
+        </div>
+        <div class="upgrade-list-col">
+          <h3>Оберіть ціль апгрейду</h3>
+          <p id="upgradeTargetHint" class="upgrade-target-hint">Оберіть ставку, щоб першими побачити найближчі цілі.</p>
+          <div id="upgradeTargetsGrid" class="upgrade-items-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. БОНУСНЕ КОЛЕСО ФОРТУНИ -->
+    <section id="bonusView" class="hidden game-screen game-screen--bonus">
+      <div class="hero-banner game-screen__hero" data-kicker="DAILY REWARDS / ЩОДЕННІ БОНУСИ">
+        <h1>🎡 Бонусне <span class="accent">Колесо Фортуни</span></h1>
+        <p>Відкрий 10 кейсів або дочекайся таймера, щоб крутити колесо. Кристали також дають квести й безкоштовний батл-пас.</p>
+        <span class="game-screen__mark" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-wheel-container">
+          <div class="bonus-pointer">▼</div>
+          <div id="bonusWheel" class="bonus-wheel">
+            <div class="bonus-segment" style="--i:1">+1 500 pts</div>
+            <div class="bonus-segment" style="--i:2">+25 XP</div>
+            <div class="bonus-segment" style="--i:3">+60 💎</div>
+            <div class="bonus-segment" style="--i:4">+50 XP</div>
+            <div class="bonus-segment" style="--i:5">+12 000 pts</div>
+            <div class="bonus-segment" style="--i:6">+100 💎</div>
+            <div class="bonus-segment" style="--i:7">+90 XP</div>
+            <div class="bonus-segment" style="--i:8">JACKPOT 30 000 pts</div>
+          </div>
+        </div>
+
+        <div class="bonus-info">
+          <div class="bonus-progress-box">
+            <span>Прогрес до спіну: <strong id="bonusCasesProgress">0 / 10 кейсів</strong></span>
+            <div class="progress-bar"><div id="bonusProgressFill" class="progress-bar__fill" style="width: 0%"></div></div>
+          </div>
+          <div id="bonusTimerText" class="muted-small">Або безкоштовний спін через: 03:00</div>
+          <button id="spinBonusBtn" class="btn btn--primary btn--lg" disabled>🎡 Крутити колесо</button>
+        </div>
+      </div>
+
+      <div class="quest-board">
+        <div class="quest-board__header">
+          <div>
+            <h2>Квести</h2>
+            <p>Виконуй завдання, щоб отримати кристали. Список оновлюється кожні 8 годин.</p>
+          </div>
+          <div class="quest-refresh">
+            <span>Оновлення через</span>
+            <strong id="questRefreshTimer">08:00:00</strong>
+          </div>
+        </div>
+        <div id="questList" class="quest-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. БАТЛ-ПАС -->
+    <section id="battlePassView" class="hidden">
+      <div class="hero-banner">
+        <h1>🎫 Батл-пас <span class="accent">Operation Drop</span></h1>
+        <p>Твій сезонний маршрут до 30 рівня: виконуй активності, набирай XP та відкривай нагороди</p>
+      </div>
+
+      <div class="pass-hero">
+        <div class="pass-hero__left">
+          <span class="pass-season-badge" id="passSeasonBadge">СЕЗОН 1 • ОСІНЬ 2026</span>
+          <h2 class="pass-hero__title">Operation <span class="accent">Drop</span></h2>
+
+          <div class="pass-tier-row">
+            <span class="pass-tier-row__label">Поточний рівень</span>
+            <strong class="pass-tier-row__value" id="passCurrentTier">1 / 30</strong>
+          </div>
+
+          <div class="progress-bar progress-bar--lg">
+            <div class="progress-bar__fill" id="passProgressFill" style="width: 0%"></div>
+          </div>
+
+          <div class="pass-xp-labels">
+            <span id="passXpText">0 XP</span>
+            <span id="passXpNext">До рівня 2: 200 XP</span>
+          </div>
+        </div>
+
+        <div class="pass-hero__right">
+          <div class="pass-premium-status" id="passPremiumStatus">Преміум не активовано</div>
+          <button id="buyPassPremiumBtn" class="btn btn--primary btn--lg">💎 Купити преміум — 899 кристалів</button>
+          <p class="muted-small">Преміум відкриває другу лінію нагород на всіх 30 рівнях. Кристали можна заробити у безкоштовному батл-пасі, колесі та квестах.</p>
+
+          <div class="pass-hero__stats">
+            <div class="pass-stat">
+              <span class="pass-stat__label">Забрано нагород</span>
+              <strong class="pass-stat__value" id="passClaimedCount">0</strong>
+            </div>
+            <div class="pass-stat">
+              <span class="pass-stat__label">Доступно зараз</span>
+              <strong class="pass-stat__value" id="passReadyCount">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pass-track-header">
+        <div class="pass-track-heading">
+          <span class="pass-section-kicker">30 РІВНІВ • 2 ЛІНІЇ НАГОРОД</span>
+          <h3>Маршрут нагород</h3>
+          <p>Гортай рівні зліва направо та забирай відкриті нагороди</p>
+        </div>
+        <div class="pass-track-toolbar">
+          <div class="pass-track-filters" id="passTrackFilters">
+            <button class="filter-btn active" data-passfilter="all">Усі рівні</button>
+            <button class="filter-btn" data-passfilter="ready">Можна забрати</button>
+            <button class="filter-btn" data-passfilter="locked">Заблоковані</button>
+          </div>
+          <div class="pass-scroll-controls">
+            <span id="passScrollStatus" aria-live="polite">Рівні 1–3 з 30</span>
+            <button id="passScrollPrevBtn" class="pass-scroll-btn" type="button" aria-label="Прокрутити нагороди вліво" title="Вліво" disabled>←</button>
+            <button id="passScrollNextBtn" class="pass-scroll-btn" type="button" aria-label="Прокрутити нагороди вправо" title="Вправо">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="passTrackList" class="pass-track" role="region" aria-label="Горизонтальна лінія нагород батл-пасу" tabindex="0"></div>
+    </section>
+
+    <!-- 9. ПЛІНКО -->
+    <section id="plinkoView" class="hidden game-screen game-screen--plinko">
+      <div class="hero-banner game-screen__hero" data-kicker="ARCADE TABLE / PLINKO">
+        <h1>🎯 <span class="accent">Плінко</span></h1>
+        <p>Кидай кульку та лови множник. Три рівні ризику і три розміри поля — 8, 12 або 16 рядків</p>
+        <span class="game-screen__mark" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="plinko-layout">
+        <aside class="plinko-panel">
+          <label class="setup-label" for="plinkoBetInput">Ставка (pts)</label>
+          <div class="plinko-bet-row">
+            <input id="plinkoBetInput" type="number" class="search-input" min="50" step="50" value="500" />
+            <button id="plinkoHalfBtn" class="btn btn--secondary btn--sm" title="Поділити ставку навпіл">½</button>
+            <button id="plinkoDoubleBtn" class="btn btn--secondary btn--sm" title="Подвоїти ставку">x2</button>
+          </div>
+
+          <div class="plinko-quick-bets" id="plinkoQuickBets">
+            <button class="filter-btn" data-bet="1">100 pts</button>
+            <button class="filter-btn" data-bet="5">500 pts</button>
+            <button class="filter-btn" data-bet="25">2 500 pts</button>
+            <button class="filter-btn" data-bet="100">10 000 pts</button>
+          </div>
+
+          <label class="setup-label">Рівень ризику</label>
+          <div class="plinko-risk-group" id="plinkoRiskGroup">
+            <button class="mode-btn active" data-risk="low">Низький</button>
+            <button class="mode-btn" data-risk="medium">Середній</button>
+            <button class="mode-btn" data-risk="high">Високий</button>
+          </div>
+
+          <label class="setup-label">Кількість рядків</label>
+          <div class="plinko-rows-group" id="plinkoRowsGroup">
+            <button class="mode-btn" data-rows="8">8</button>
+            <button class="mode-btn active" data-rows="12">12</button>
+            <button class="mode-btn" data-rows="16">16</button>
+          </div>
+
+          <button id="plinkoDropBtn" class="btn btn--primary btn--lg plinko-drop-btn">🎯 Кинути кульку</button>
+
+          <div class="plinko-info">
+            <div class="plinko-info__row">
+              <span>Останній множник</span>
+              <strong id="plinkoLastMult">—</strong>
+            </div>
+            <div class="plinko-info__row">
+              <span>Максимум на полі</span>
+              <strong id="plinkoMaxMult">—</strong>
+            </div>
+            <div class="plinko-info__row">
+              <span>Кульок у польоті</span>
+              <strong id="plinkoActiveBalls">0</strong>
+            </div>
+          </div>
+        </aside>
+
+        <div class="plinko-board-card">
+          <div class="plinko-board-heading">
+            <div>
+              <span>GAME FIELD</span>
+              <h2>Поле множників</h2>
+            </div>
+            <div class="plinko-board-heading__badge">BALL DROP <b>•</b> LIVE SIM</div>
+          </div>
+          <div id="plinkoHistory" class="plinko-history"></div>
+          <div class="plinko-canvas-wrap" id="plinkoCanvasWrap">
+            <canvas id="plinkoCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. КРАШ -->
+    <section id="crashView" class="hidden game-screen game-screen--crash">
+      <div class="hero-banner game-screen__hero" data-kicker="FLIGHT DECK / КРАШ-РАУНД">
+        <h1>🚀 <span class="accent">Краш</span></h1>
+        <p>Забери ставку, помножену на поточний коефіцієнт, до того, як графік обвалиться. Гра використовує віртуальний баланс.</p>
+        <span class="game-screen__mark" aria-hidden="true">🚀</span>
+      </div>
+
+      <div class="crash-layout">
+        <div class="crash-game-card">
+          <div class="crash-game__top">
+            <span class="crash-live-badge"><span></span> LIVE ROUND</span>
+            <span id="crashRoundStatus" class="crash-round-status">Готові до старту</span>
+          </div>
+
+          <div id="crashMultiplierDisplay" class="crash-multiplier">x1.00</div>
+          <div class="crash-chart-wrap">
+            <canvas id="crashCanvas" aria-label="Графік коефіцієнта Краш" role="img"></canvas>
+            <div class="crash-chart-caption">
+              <span>Множник</span>
+              <span>Час раунду</span>
+            </div>
+          </div>
+
+          <div class="crash-game-controls">
+            <div class="crash-bet-panel">
+              <label class="setup-label" for="crashBetInput">Ставка (pts)</label>
+              <div class="crash-bet-row">
+                <input id="crashBetInput" type="number" class="search-input" min="50" step="50" value="500" />
+                <button class="btn btn--secondary btn--sm" data-crash-bet="½" title="Поділити ставку навпіл">½</button>
+                <button class="btn btn--secondary btn--sm" data-crash-bet="x2" title="Подвоїти ставку">x2</button>
+              </div>
+              <div class="crash-quick-bets" id="crashQuickBets">
+                <button class="filter-btn" data-crash-bet="1">100 pts</button>
+                <button class="filter-btn" data-crash-bet="5">500 pts</button>
+                <button class="filter-btn" data-crash-bet="25">2 500 pts</button>
+                <button class="filter-btn" data-crash-bet="100">10 000 pts</button>
+              </div>
+            </div>
+
+            <div class="crash-payout-panel">
+              <span>Можлива виплата</span>
+              <strong id="crashPotentialPayout">0 pts</strong>
+              <span>Баланс: <b id="crashBalanceLabel">0 pts</b></span>
+            </div>
+
+            <button id="crashActionBtn" class="btn btn--primary btn--lg crash-action-btn">🚀 Почати раунд</button>
+          </div>
+        </div>
+
+        <aside class="crash-side-card">
+          <h3>Останні раунди</h3>
+          <div id="crashHistory" class="crash-history"></div>
+          <div class="crash-rules">
+            <strong>Як грати</strong>
+            <p>Обери ставку та почни раунд. Коли коефіцієнт росте, натисни «Забрати», щоб зафіксувати виплату. Якщо графік обвалиться раніше — ставка згорає.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 11. 3D-ОГЛЯД ТА КРАФТ НАКЛЕЙОК / БРЕЛОКІВ -->
+    <section id="inspectView" class="hidden">
+      <div class="hero-banner">
+        <h1>Інтерактивний <span class="accent">3D-Огляд та Крафт</span></h1>
+        <p>Обертай 3D-модель із текстурою скіна, наклеюй до 3 стікерів та підвішуй брелоки на зброю</p>
+      </div>
+
+      <div class="inspect-layout">
+        <div class="inspect-stage-card">
+          <div class="inspect-stage__top">
+            <div>
+              <span id="inspectRarityBadge" class="inspect-rarity-badge">Таємне</span>
+              <h2 id="inspectSkinTitle">AK-47 | Inheritance</h2>
+              <div id="inspectOwnerLabel" class="muted-small">Режим попереднього перегляду</div>
+            </div>
+            <div id="inspectSkinPrice" class="inspect-price-pill">9 600 pts</div>
+          </div>
+
+          <div class="inspect-viewport" id="threeContainer">
+            <div class="inspect-hint">🖱️ Затисніть ЛКМ для обертання 3D • Коліщатко для зуму</div>
+          </div>
+
+          <!-- Панель наклеювання наклейок та підвішування брелоків -->
+          <div class="craft-panel" id="craftPanel">
+            <div class="craft-panel__header">
+              <span>🎨 Майстерня крафту (наклейки та брелоки на зброї):</span>
+              <button id="saveCraftBtn" class="btn btn--green btn--sm hidden">💾 Зберегти крафт на зброю</button>
+            </div>
+            <div class="craft-slots">
+              <div class="craft-slot" id="stickerSlot0">+ Стікер 1</div>
+              <div class="craft-slot" id="stickerSlot1">+ Стікер 2</div>
+              <div class="craft-slot" id="stickerSlot2">+ Стікер 3</div>
+              <div class="craft-slot" id="charmSlot">🧿 Без брелока</div>
+            </div>
+            <div id="craftInventoryBar" class="craft-inventory-bar"></div>
+          </div>
+
+          <div class="inspect-quick-btns" style="margin-bottom: 14px;">
+            <button id="inspectAutoBtn" class="btn btn--secondary btn--sm">🔄 Авто-обертання</button>
+            <button id="inspectWireBtn" class="btn btn--secondary btn--sm">🕸️ Сітка 3D</button>
+            <button id="inspectResetBtn" class="btn btn--secondary btn--sm">🎯 Скинути ракурс</button>
+          </div>
+
+          <div class="inspect-specs">
+            <div class="spec-box">
+              <span class="spec-box__label">Тип предмета</span>
+              <strong id="inspectWeaponType" class="spec-box__val">AK-47</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-box__label">Якість (Wear)</span>
+              <strong id="inspectWearVal" class="spec-box__val">Прямо з заводу (FN)</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-box__label">Float Value</span>
+              <strong id="inspectFloatVal" class="spec-box__val">0.0042</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-box__label">Стиль поверхні</span>
+              <strong id="inspectPatternVal" class="spec-box__val">HEX</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspect-browser">
+          <div class="inspect-browser__header">
+            <div class="browser-source-tabs">
+              <button class="source-tab active" data-src="all">Усі скіни (<span id="inspectTotalCount">520</span>)</button>
+              <button class="source-tab" data-src="inv">Мій інвентар (<span id="inspectInvCount">0</span>)</button>
+            </div>
+            <input type="text" id="inspectSearchInput" class="search-input" placeholder="Пошук зброї або скіна..." />
+            <div class="inspect-type-filters" id="inspectTypeFilters">
+              <button class="type-pill active" data-wtype="all">Усі</button>
+              <button class="type-pill" data-wtype="rifle">Гвинтівки</button>
+              <button class="type-pill" data-wtype="machinegun">Кулемети</button>
+              <button class="type-pill" data-wtype="sniper">Снайперські</button>
+              <button class="type-pill" data-wtype="smg">Пістолети-кулемети</button>
+              <button class="type-pill" data-wtype="shotgun">Дробовики</button>
+              <button class="type-pill" data-wtype="pistol">Пістолети</button>
+              <button class="type-pill" data-wtype="utility">Спецзброя</button>
+              <button class="type-pill" data-wtype="knife">Ножі</button>
+              <button class="type-pill" data-wtype="gloves">Рукавиці</button>
+              <button class="type-pill" data-wtype="sticker">Стікери</button>
+              <button class="type-pill" data-wtype="charm">Брелоки</button>
+            </div>
+          </div>
+          <div id="inspectSkinsList" class="inspect-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. ПОВНОЦІННА ВКЛАДКА «ІНВЕНТАР ТА ПРОФІЛЬ» (35 РАНГІВ) -->
+    <section id="profileView" class="hidden">
+      <div class="profile-hero-card">
+        <div class="profile-user-block">
+          <div class="profile-avatar" id="profileAvatar">LVL 1</div>
+          <div class="profile-user-info">
+            <div class="profile-identity-row">
+              <div class="profile-rank-badge" id="profileRankBadge">РАНГ 1 • Срібна ліга • Срібло I</div>
+              <span class="profile-total-xp" id="profileTotalXp">0 XP загалом</span>
+            </div>
+            <h2 class="profile-username">Гравець CS2</h2>
+            <p class="profile-subtitle">Ваш прогрес, трофеї та колекція скінів</p>
+            <div class="profile-xp-bar-wrap">
+              <div class="profile-xp-labels">
+                <span id="profileXpText">0 / 150 XP</span>
+                <span id="profileNextRankText">Наступний: Срібло II</span>
+              </div>
+              <div class="progress-bar progress-bar--lg profile-xp-progress" role="progressbar" aria-label="Прогрес до наступного рангу" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar__fill" id="profileXpFill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-tile__icon" aria-hidden="true">📦</span>
+            <span class="stat-tile__label">Відкрито кейсів</span>
+            <strong class="stat-tile__val" id="statCasesOpened">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__icon" aria-hidden="true">🏆</span>
+            <span class="stat-tile__label">Виграно битв</span>
+            <strong class="stat-tile__val" id="statBattlesWon">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__icon" aria-hidden="true">⚡</span>
+            <span class="stat-tile__label">Успішних апгрейдів</span>
+            <strong class="stat-tile__val" id="statUpgradesWon">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__icon" aria-hidden="true">💎</span>
+            <span class="stat-tile__label">Найкращий дроп</span>
+            <strong class="stat-tile__val" id="statBestDrop" style="color:var(--green)">0 pts</strong>
+          </div>
+        </div>
+
+        <div class="profile-actions-col">
+          <button id="toggleRanksModalBtn" class="btn btn--secondary" aria-expanded="false" aria-controls="ranksShowcase">🎖️ Таблиця всіх 35 рангів</button>
+          <button id="resetSaveBtn" class="btn btn--ghost btn--sm">🗑️ Скинути збереження</button>
+        </div>
+      </div>
+
+      <div class="rank-progress-section">
+        <div class="rank-progress-heading">
+          <div>
+            <span class="section-eyebrow">ШЛЯХ ГРАВЦЯ</span>
+            <h3>Прогрес ліг</h3>
+          </div>
+          <span class="rank-progress-current" id="rankJourneyText">Ранг 1 із 35</span>
+        </div>
+        <div id="rankLeagueTrack" class="rank-league-track" aria-label="Прогрес за сімома лігами"></div>
+      </div>
+
+      <div id="ranksShowcase" class="ranks-showcase hidden">
+        <h3>🎖️ Система 35 рангів та 7 кольорових ліг</h3>
+        <div id="allRanksGrid" class="ranks-grid"></div>
+      </div>
+
+      <div class="inventory-full-section">
+        <div class="inventory-full-header">
+          <div class="inventory-heading-copy">
+            <span class="section-eyebrow">КОЛЕКЦІЯ ГРАВЦЯ</span>
+            <h2>🎒 Мій інвентар (<span id="invFullCount">0</span> предметів)</h2>
+            <p class="inventory-description">Переглядай, шукай та впорядковуй свої предмети</p>
+          </div>
+
+          <div class="inventory-full-controls">
+            <label class="inventory-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="invSearchInput" type="search" class="search-input" placeholder="Знайти предмет..." aria-label="Пошук предметів інвентаря" autocomplete="off">
+            </label>
+            <select id="invRarityFilter" class="search-input" aria-label="Фільтр за рідкістю">
+              <option value="all">Усі рідкості</option>
+              <option value="blue">Синя / армійська</option>
+              <option value="purple">Фіолетова / заборонена</option>
+              <option value="pink">Рожева / засекречена</option>
+              <option value="red">Таємна</option>
+              <option value="gold">Особлива</option>
+            </select>
+            <select id="invSortSelect" class="search-input" style="width: auto;">
+              <option value="newest">Спочатку нові</option>
+              <option value="price-desc">Від найдорожчих</option>
+              <option value="price-asc">Від найдешевших</option>
+            </select>
+            <button id="sellAllBtn" class="btn btn--green">💰 Продати весь інвентар</button>
+          </div>
+        </div>
+
+        <div class="inventory-overview">
+          <div class="inventory-overview__tile">
+            <span class="inventory-overview__icon" aria-hidden="true">🎒</span>
+            <div><span>Предметів у колекції</span><strong id="invOverviewCount">0</strong></div>
+          </div>
+          <div class="inventory-overview__tile">
+            <span class="inventory-overview__icon" aria-hidden="true">✨</span>
+            <div><span>Рідкісних предметів</span><strong id="invRareCount">0</strong></div>
+          </div>
+          <div class="inventory-overview__tile inventory-overview__tile--value">
+            <span class="inventory-overview__icon" aria-hidden="true">💰</span>
+            <div><span>Загальна вартість</span><strong id="inventoryTotalValue">0 pts</strong></div>
+          </div>
+          <span class="inventory-results-count" id="invResultsCount" aria-live="polite">Показано 0 з 0</span>
+        </div>
+
+        <div id="inventoryList" class="inventory-full-grid"></div>
+      </div>
+    </section>
+    <section id="walletView" class="hidden game-screen game-screen--wallet">
+      <div class="wallet-hero">
+        <div>
+          <span class="section-eyebrow">ВІРТУАЛЬНИЙ ГАМАНЕЦЬ</span>
+          <h1>Грай, заробляй, <span>поповнюй</span></h1>
+          <p>Локальна симуляція без реальних платежів. Не вводь справжні банківські реквізити — усі картки вигадані.</p>
+        </div>
+        <div class="wallet-hero__emblem" aria-hidden="true">₴<span>✦</span></div>
+      </div>
+
+      <div class="wallet-summary">
+        <article class="wallet-summary-card">
+          <span class="wallet-summary-card__label">Зароблено у мінігрі</span>
+          <strong id="walletEarnedBalance">0,00 ₴</strong>
+          <small>Ці віртуальні гривні можна переказати лише на створені тут картки.</small>
+        </article>
+        <article class="wallet-summary-card wallet-summary-card--points">
+          <span class="wallet-summary-card__label">Баланс кейсів</span>
+          <strong id="walletCasePoints">0 pts</strong>
+          <small>Картковий переказ конвертується у поїнти для ігор.</small>
+        </article>
+      </div>
+
+      <section class="wallet-game-panel" aria-labelledby="walletGameTitle">
+        <div class="wallet-game-panel__copy">
+          <span class="section-eyebrow">ЗАРОБІТОК • РЕФЛЕКС-ЧЕЛЕНДЖ</span>
+          <h2 id="walletGameTitle">Впіймай сигнал</h2>
+          <p>Пройди 3 раунди: дочекайся зеленого сигналу й натисни вчасно. Кожне влучання приносить 8 ₴; спроба доступна раз на 45 секунд.</p>
+          <div id="walletGameStatus" class="wallet-game-status" aria-live="polite">Готовий? Запусти раунд і дочекайся сигналу.</div>
+          <div id="walletGameProgress" class="wallet-game-progress">Успіхів: 0 · Раунд: 0/3</div>
+        </div>
+        <div class="wallet-game-panel__actions">
+          <button id="walletGameStartBtn" class="btn btn--green">▶ Почати гру</button>
+          <button id="walletGameSignalBtn" class="wallet-signal-btn" disabled>Чекай сигнал</button>
+        </div>
+      </section>
+
+      <section class="wallet-extra-games" aria-labelledby="walletExtraGamesTitle">
+        <div class="wallet-section-heading">
+          <div>
+            <span class="section-eyebrow">ЩЕ СПОСОБИ ЗАРОБИТИ</span>
+            <h2 id="walletExtraGamesTitle">Мініігри гаманця</h2>
+          </div>
+          <span class="wallet-section-heading__note">Нагороди надходять у віртуальні гривні</span>
+        </div>
+        <div class="wallet-extra-games-grid">
+          <article class="wallet-extra-game wallet-extra-game--timing" aria-labelledby="walletTimingTitle">
+            <div class="wallet-extra-game__heading">
+              <span class="wallet-extra-game__icon" aria-hidden="true">⏱</span>
+              <span><span class="section-eyebrow">ГРА 02 • ТОЧНІСТЬ</span><h3 id="walletTimingTitle">Зупини імпульс</h3></span>
+            </div>
+            <p>Зупини рухомий маркер якомога ближче до зеленого центру. Точніше влучання — більша нагорода.</p>
+            <div class="wallet-timing-track" aria-label="Зелена зона в центрі — ціль для маркера">
+              <span class="wallet-timing-zone"></span>
+              <span id="walletTimingMarker" class="wallet-timing-marker"></span>
+            </div>
+            <div id="walletTimingStatus" class="wallet-extra-game__status" aria-live="polite">Натисни «Почати», а потім зупини маркер у зеленій зоні.</div>
+            <div id="walletTimingReward" class="wallet-extra-game__reward">До 12 ₴ за раунд · перерва 60 с</div>
+            <button id="walletTimingBtn" class="btn btn--green wallet-extra-game__button" type="button">Почати раунд</button>
+          </article>
+
+          <article class="wallet-extra-game wallet-extra-game--memory" aria-labelledby="walletMemoryTitle">
+            <div class="wallet-extra-game__heading">
+              <span class="wallet-extra-game__icon" aria-hidden="true">◈</span>
+              <span><span class="section-eyebrow">ГРА 03 • ПАМ’ЯТЬ</span><h3 id="walletMemoryTitle">Повтори послідовність</h3></span>
+            </div>
+            <p>Запам’ятай чотири кольорові сигнали й повтори їх у тому самому порядку.</p>
+            <div id="walletMemorySequence" class="wallet-memory-sequence" aria-label="Послідовність із чотирьох сигналів">
+              <span data-memory-step="0">•</span><span data-memory-step="1">•</span><span data-memory-step="2">•</span><span data-memory-step="3">•</span>
+            </div>
+            <div class="wallet-memory-buttons" aria-label="Кнопки кольорів">
+              <button class="wallet-memory-button wallet-memory-button--cyan" data-memory-color="0" aria-label="Блакитний сигнал" type="button" disabled>●</button>
+              <button class="wallet-memory-button wallet-memory-button--amber" data-memory-color="1" aria-label="Жовтий сигнал" type="button" disabled>▲</button>
+              <button class="wallet-memory-button wallet-memory-button--violet" data-memory-color="2" aria-label="Фіолетовий сигнал" type="button" disabled>◆</button>
+              <button class="wallet-memory-button wallet-memory-button--green" data-memory-color="3" aria-label="Зелений сигнал" type="button" disabled>■</button>
+            </div>
+            <div id="walletMemoryStatus" class="wallet-extra-game__status" aria-live="polite">Почни гру, щоб побачити сигнали.</div>
+            <div id="walletMemoryProgress" class="wallet-extra-game__reward">+4 ₴ за кожну правильну відповідь · перерва 60 с</div>
+            <button id="walletMemoryStartBtn" class="btn btn--secondary wallet-extra-game__button" type="button">Почати гру</button>
+          </article>
+
+          <article class="wallet-extra-game wallet-extra-game--pro" aria-labelledby="walletReactionProTitle">
+            <div class="wallet-extra-game__heading">
+              <span class="wallet-extra-game__icon" aria-hidden="true">⚡</span>
+              <span><span class="section-eyebrow">ГРА 04 • PRO-РЕАКЦІЯ</span><h3 id="walletReactionProTitle">Реакція PRO</h3></span>
+            </div>
+            <p>Влуч у 5 зелених сигналів. Передчасне натискання завершує серію, а кожен сигнал триває менше секунди.</p>
+            <div id="walletReactionProStatus" class="wallet-extra-game__status" aria-live="polite">Запусти серію та дочекайся кожного сигналу.</div>
+            <div id="walletReactionProProgress" class="wallet-extra-game__reward">До 60 ₴ за серію · перерва 2 хв</div>
+            <div class="wallet-extra-game__actions">
+              <button id="walletReactionProStartBtn" class="btn btn--green" type="button">Почати серію</button>
+              <button id="walletReactionProSignalBtn" class="wallet-signal-btn" type="button" disabled>Чекай сигнал</button>
+            </div>
+          </article>
+
+          <article class="wallet-extra-game wallet-extra-game--code" aria-labelledby="walletCodeTitle">
+            <div class="wallet-extra-game__heading">
+              <span class="wallet-extra-game__icon" aria-hidden="true">▦</span>
+              <span><span class="section-eyebrow">ГРА 05 • ПАМ’ЯТЬ</span><h3 id="walletCodeTitle">Код сейфа</h3></span>
+            </div>
+            <p>Запам’ятай семизначний код, поки він показується 2,6 секунди, і введи його за 8 секунд. Одна спроба.</p>
+            <div id="walletCodeDisplay" class="wallet-code-display" aria-live="polite">•••••••</div>
+            <div id="walletCodeStatus" class="wallet-extra-game__status" aria-live="polite">Після старту код з’явиться на короткий час.</div>
+            <div class="wallet-extra-game__reward">48 ₴ за точну відповідь · перерва 2 хв</div>
+            <form id="walletCodeForm" class="wallet-hard-game__form">
+              <input id="walletCodeInput" class="search-input" type="text" inputmode="numeric" autocomplete="off" maxlength="7" pattern="[0-9]{7}" placeholder="7 цифр" aria-label="Введи семизначний код" disabled required>
+              <button id="walletCodeSubmitBtn" class="btn btn--secondary" type="submit" disabled>Перевірити</button>
+            </form>
+            <button id="walletCodeStartBtn" class="btn btn--green wallet-extra-game__button" type="button">Почати гру</button>
+          </article>
+
+          <article class="wallet-extra-game wallet-extra-game--math" aria-labelledby="walletMathTitle">
+            <div class="wallet-extra-game__heading">
+              <span class="wallet-extra-game__icon" aria-hidden="true">∑</span>
+              <span><span class="section-eyebrow">ГРА 06 • ШВИДКИЙ РОЗРАХУНОК</span><h3 id="walletMathTitle">Математичний спринт</h3></span>
+            </div>
+            <p>Розв’яжи 6 прикладів на множення за 25 секунд. Чим більше правильних відповідей — тим більша виплата.</p>
+            <div id="walletMathQuestion" class="wallet-math-question" aria-live="polite">Готовий до першого прикладу?</div>
+            <div id="walletMathStatus" class="wallet-extra-game__status" aria-live="polite">Шість прикладів, обмежений час і жодних підказок.</div>
+            <div id="walletMathProgress" class="wallet-extra-game__reward">До 48 ₴ · перерва 2 хв</div>
+            <form id="walletMathForm" class="wallet-hard-game__form">
+              <input id="walletMathInput" class="search-input" type="number" inputmode="numeric" placeholder="Відповідь" aria-label="Відповідь на приклад" disabled required>
+              <button id="walletMathSubmitBtn" class="btn btn--secondary" type="submit" disabled>Відповісти</button>
+            </form>
+            <button id="walletMathStartBtn" class="btn btn--green wallet-extra-game__button" type="button">Почати спринт</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="wallet-banks-section" aria-labelledby="walletBanksTitle">
+        <div class="wallet-section-heading">
+          <div>
+            <span class="section-eyebrow">ТІЛЬКИ ВІРТУАЛЬНІ</span>
+            <h2 id="walletBanksTitle" tabindex="-1">Обери банк для картки</h2>
+          </div>
+          <span class="wallet-section-heading__note">5 вигаданих банків • без реальних платіжних даних</span>
+        </div>
+        <div class="wallet-registration-guide">
+          <span class="wallet-registration-guide__number">01</span>
+          <span><strong>Обери дизайн і валюту</strong><small>Курс та умови видно ще до створення картки.</small></span>
+          <span class="wallet-registration-guide__arrow" aria-hidden="true">→</span>
+          <span class="wallet-registration-guide__number">02</span>
+          <span><strong>Підтверди створення</strong><small>Додай власну назву або залиш стандартну.</small></span>
+          <span class="wallet-registration-guide__arrow" aria-hidden="true">→</span>
+          <span class="wallet-registration-guide__number">03</span>
+          <span><strong>Користуйся в грі</strong><small>Номер згенерується автоматично й буде замаскований.</small></span>
+        </div>
+        <div id="walletBankGrid" class="wallet-bank-grid"></div>
+      </section>
+
+      <div class="wallet-operations-grid">
+        <section class="wallet-operation-card">
+          <span class="section-eyebrow">ЗАРОБЛЕНІ КОШТИ</span>
+          <h2>Переказати на картку</h2>
+          <p>Списання відбувається з балансу, заробленого у мінігрі.</p>
+          <label for="walletTopUpCard">Віртуальна картка</label>
+          <select id="walletTopUpCard" class="search-input wallet-select" aria-label="Картка для переказу зароблених коштів"></select>
+          <label for="walletTopUpAmount">Сума в гривнях</label>
+          <div class="wallet-input-row">
+            <input id="walletTopUpAmount" class="search-input" type="number" min="0.01" step="0.01" placeholder="Наприклад, 16.00" inputmode="decimal">
+            <span>₴</span>
+          </div>
+          <div id="walletTopUpPreview" class="wallet-operation-preview">Оберіть картку та введіть суму.</div>
+          <button id="walletTopUpBtn" class="btn btn--secondary wallet-operation-btn">Переказати на картку</button>
+        </section>
+
+        <section class="wallet-operation-card wallet-operation-card--points">
+          <span class="section-eyebrow">КОНВЕРТАЦІЯ</span>
+          <h2>На баланс кейсів</h2>
+          <p>Перетвори кошти з віртуальної картки у поїнти.</p>
+          <label for="walletConvertCard">Віртуальна картка</label>
+          <select id="walletConvertCard" class="search-input wallet-select" aria-label="Картка для конвертації у поїнти"></select>
+          <label for="walletConvertAmount">Сума в валюті картки</label>
+          <div class="wallet-input-row">
+            <input id="walletConvertAmount" class="search-input" type="number" min="0.01" step="0.01" placeholder="Введи суму" inputmode="decimal">
+            <span id="walletConvertCurrency">—</span>
+          </div>
+          <div id="walletConvertPreview" class="wallet-operation-preview">Оберіть картку та введіть суму.</div>
+          <button id="walletConvertBtn" class="btn btn--green wallet-operation-btn">Переказати у поїнти</button>
+        </section>
+      </div>
+
+      <div class="wallet-rates-note">
+        <strong>Фіксований курс симуляції:</strong>
+        <span>1 ₴ = 2,5 pts</span>
+        <span>1 $ = 100 pts (40 ₴)</span>
+        <span>1 zł = 25 pts (10 ₴)</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="walletRegisterModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="walletRegisterTitle">
+    <div class="modal-card wallet-register-modal">
+      <button id="walletRegisterCloseBtn" class="btn-icon wallet-register-modal__close" type="button" aria-label="Закрити реєстрацію">✕</button>
+      <div class="wallet-register-modal__header">
+        <span class="section-eyebrow">НОВА ВІРТУАЛЬНА КАРТКА</span>
+        <h2 id="walletRegisterTitle">Перевір деталі перед створенням</h2>
+        <p>Це ігровий профіль, а не справжній банківський рахунок.</p>
+      </div>
+      <div class="wallet-register-modal__content">
+        <div class="wallet-register-preview">
+          <div id="walletRegisterBankArt" class="wallet-register-preview__art"></div>
+          <strong id="walletRegisterBankName">Банк</strong>
+          <span id="walletRegisterBankDescriptor">Віртуальний банк</span>
+          <div class="wallet-register-preview__facts">
+            <span>Валюта картки</span><strong id="walletRegisterCurrency">UAH</strong>
+            <span>Курс до поїнтів</span><strong id="walletRegisterRate">1 ₴ = 2,5 pts</strong>
+          </div>
+        </div>
+        <div class="wallet-register-form">
+          <div class="wallet-register-form__step"><span>КРОК 1 З 2</span><strong>Назви свою картку</strong></div>
+          <label for="walletCardNickname">Назва для списку <span>необов’язково</span></label>
+          <input id="walletCardNickname" class="search-input" type="text" maxlength="24" autocomplete="off" placeholder="Наприклад, Моя гривнева">
+          <small class="wallet-register-form__hint">Це лише підпис у грі — не вводь справжнє ім’я чи дані рахунку.</small>
+
+          <div class="wallet-register-form__step wallet-register-form__step--second"><span>КРОК 2 З 2</span><strong>Підтверди віртуальне створення</strong></div>
+          <label class="wallet-register-confirm">
+            <input id="walletRegisterConfirm" type="checkbox">
+            <span>Розумію, що картка вигадана, створюється локально та не приймає реальні платежі.</span>
+          </label>
+          <div class="wallet-register-safety">🔒 Не потрібні номер картки, CVV, PIN або підключення до банку. Після створення покажемо лише згенеровані останні 4 цифри.</div>
+          <div class="wallet-register-modal__actions">
+            <button id="walletRegisterCancelBtn" class="btn btn--ghost" type="button">Скасувати</button>
+            <button id="walletRegisterCreateBtn" class="btn btn--green" type="button" disabled>Створити картку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно виграшу -->
+  <div id="winModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2 id="winModalTitle" class="modal-card__title">Ваш виграш!</h2>
+      <div id="winItemsGrid" class="win-items-grid"></div>
+      <div class="modal-card__summary">
+        Загальна вартість: <strong id="winTotalPrice">0 pts</strong>
+      </div>
+      <div class="modal-card__actions">
+        <button id="keepAllWinBtn" class="btn btn--secondary">Забрати все в інвентар</button>
+        <button id="sellAllWinBtn" class="btn btn--green">Продати все за <span id="sellWinTotalBtn">0 pts</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Спливаючі сповіщення -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
